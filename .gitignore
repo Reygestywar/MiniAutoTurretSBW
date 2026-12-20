@@ -44,3 +44,8 @@ repo/
 
 ### Local dependency jars ###
 libs/*.jar
+libs/*
+
+### Local notes and experiments ###
+CLAUDE.md
+output/
