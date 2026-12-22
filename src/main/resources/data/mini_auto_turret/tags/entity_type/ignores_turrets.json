@@ -1,0 +1,6 @@
+{
+  "values": [
+    "minecraft:shulker",
+    { "id": "#c:bosses", "required": false }
+  ]
+}

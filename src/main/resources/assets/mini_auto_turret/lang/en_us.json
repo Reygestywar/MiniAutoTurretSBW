@@ -1,9 +1,35 @@
 {
   "entity.mini_auto_turret.turret_m60": "M60 Sentry Turret",
-  "item.mini_auto_turret.m60_sentry_turret": "M60 Sentry Turret",
   "itemGroup.mini_auto_turret.main": "Mini Auto Turret",
   "weapon.mini_auto_turret.m60": "M60 7.62mm",
 
   "advancements.mini_auto_turret.get_turret.title": "Democracy Dispenser",
-  "advancements.mini_auto_turret.get_turret.description": "Craft your very own M60 Sentry Turret"
+  "advancements.mini_auto_turret.get_turret.description": "Craft your very own M60 Sentry Turret",
+
+  "mini_auto_turret.configuration.title": "Mini Auto Turret",
+  "mini_auto_turret.configuration.section.mini.auto.turret.server.toml": "Turret Settings",
+  "mini_auto_turret.configuration.section.mini.auto.turret.server.toml.title": "Mini Auto Turret Settings",
+  "mini_auto_turret.configuration.general": "General",
+  "mini_auto_turret.configuration.sableShipSupport": "Sable ship support",
+  "mini_auto_turret.configuration.m60_turret": "M60 Turret",
+  "mini_auto_turret.configuration.maxHealth": "Health",
+  "mini_auto_turret.configuration.bulletDamage": "Bullet damage",
+  "mini_auto_turret.configuration.roundsPerMinute": "Rounds per minute",
+  "mini_auto_turret.configuration.maxRange": "Range",
+  "mini_auto_turret.configuration.needsAmmo": "Needs ammo",
+  "mini_auto_turret.configuration.selfRepair": "Self repair",
+  "mini_auto_turret.configuration.ownerCanDamage": "Owner can damage it",
+  "mini_auto_turret.configuration.explosionDamage": "Explosion damage",
+  "mini_auto_turret.configuration.explosionBreaksBlocks": "Explosion breaks blocks",
+  "mini_auto_turret.configuration.fallDamage": "Fall damage",
+  "mini_auto_turret.configuration.safeFallHeight": "Safe fall height",
+  "mini_auto_turret.configuration.lethalFallHeight": "Lethal fall height",
+  "mini_auto_turret.configuration.monsterAggroRange": "Monster aggro range",
+  "mini_auto_turret.configuration.maxAttackingMonsters": "Max attacking monsters",
+  "mini_auto_turret.configuration.needsEnergy": "Need energy",
+  "mini_auto_turret.configuration.monstersAttackTurrets": "Monsters attack turrets",
+  "mini_auto_turret.configuration.monstersAttackInactiveTurrets": "Also attack inactive turrets",
+  "mini_auto_turret.configuration.energyCapacity": "Energy capacity",
+  "mini_auto_turret.configuration.energyPerSecond": "Energy per second",
+  "mini_auto_turret.configuration.energyPerShot": "Energy per shot"
 }

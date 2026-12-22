@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "package": "tienmodpack.miniautoturret.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "VehicleHudOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
