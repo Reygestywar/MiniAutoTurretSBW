@@ -4,7 +4,7 @@
 
 A compact, tripod-mounted M60 sentry turret for [SuperbWarfare](https://modrinth.com/mod/superb-warfare). SuperbWarfare's own automatic defenses (HPJ-11, Laser Tower) are large. This mod adds a small, cheap one for the early game: place it, load it with rifle ammo, switch it on, and it shoots monsters by itself.
 
-The turret uses SuperbWarfare's own systems for ammo, aiming, damage, inventory, kill feed and HUD. The only thing it changes in SuperbWarfare is the speed text (KM/H), which is hidden while you sit on this turret (NeoForge, since 1.0.4). Other vehicles keep it.
+The turret uses SuperbWarfare's own systems for ammo, aiming, damage, inventory, kill feed and HUD. The only thing it changes in SuperbWarfare is the speed text (KM/H), which is hidden while you sit on this turret (since 1.0.4). Other vehicles keep it.
 
 ## What you get
 - One turret: the **M60 Sentry Turret** (`mini_auto_turret:turret_m60`).
@@ -45,8 +45,9 @@ The turret uses SuperbWarfare's own systems for ammo, aiming, damage, inventory,
 | Bottom | SuperbWarfare Steel Block | SuperbWarfare Steel Block | SuperbWarfare Steel Block |
 
 ### Placing
-- **NeoForge 1.21.1:** the turret comes in a SuperbWarfare **Container**. Place it like a block. The turret moves itself to the center of the block it stands on.
-- **Forge 1.20.1:** the recipe gives an **M60 deployer item**. Using it puts the turret 2 blocks in front of you, facing the way you look. It does not center itself on the block. The creative tab gives the Container version.
+- **NeoForge 1.21.1:** the turret comes in a SuperbWarfare **Container**. Place it like a block.
+- **Forge 1.20.1:** the recipe gives an **M60 deployer item**. Right-click a block with it. The creative tab gives the Container version.
+- On both loaders the turret moves itself to the center of the block it stands on. Forge: since 1.0.4.
 - Command (NeoForge 1.21.1): `/give @s superbwarfare:container[minecraft:block_entity_data={id:"superbwarfare:container",EntityType:"mini_auto_turret:turret_m60"}]`
 
 ### Picking it up
@@ -82,10 +83,10 @@ Sneak and right-click it with the SuperbWarfare **Crowbar**. If the turret has a
 ### Ammo
 - It only uses SuperbWarfare rifle ammo from **its own inventory**. A chest or charging station next to it does **not** feed it.
 - It needs no energy by default, see "Energy".
-- With `needsAmmo = false` in the config it never runs out (NeoForge, since 1.0.4).
+- With `needsAmmo = false` in the config it never runs out (since 1.0.4).
 - Long bursts build up heat. When the gun overheats it stops until it has cooled down.
 
-### Energy (NeoForge, since 1.0.4, off by default)
+### Energy (since 1.0.4, off by default)
 By default the turret works without energy and shows no energy bar. With `needsEnergy = true`:
 - The energy bar appears above the health bar.
 - Only **automatic mode** needs energy. Without it an active turret stands completely still. "Not Enough Energy" appears when you switch it on.
@@ -98,7 +99,7 @@ By default the turret works without energy and shows no energy bar. With `needsE
 Right-click without sneaking to sit on the turret and fire it yourself. While somebody sits on it, automatic aiming is paused.
 
 ### Stats
-These are the default values. On NeoForge, health, damage, rate of fire and range can be changed in the config.
+These are the default values. Health, damage, rate of fire and range can be changed in the config.
 
 | Stat | Value |
 |---|---|
@@ -106,17 +107,17 @@ These are the default values. On NeoForge, health, damage, rate of fire and rang
 | Damage per bullet | 6.5, of which 30% ignores armor |
 | Rate of fire | 600 rounds per minute |
 | Range | 32 blocks |
-| Up and down aim | -60 to 80 degrees |
+| Up and down aim | NeoForge: 60 degrees down, 80 up. Forge since 1.0.4: 45 down, 60 up |
 | Inventory | 27 slots |
 | Heat per shot / cooling | 4 / 1 |
 
 ### Damage, repair and destruction
 - It repairs itself like other SuperbWarfare vehicles. With SuperbWarfare's default server config that starts 10 seconds after the last damage and restores 1 health per second (`repair_cooldown` and `repair_amount`).
-- **The owner can damage it too** (NeoForge, since 1.0.4), with melee hits and own guns. In 1.0.3 and older the turret ignored all damage from its owner once it had been switched on. Set `ownerCanDamage` to `false` to get that back. Bullets of your own turrets never damage your turrets.
+- **The owner can damage it too** (since 1.0.4), with melee hits and own guns. In 1.0.3 and older the turret ignored all damage from its owner once it had been switched on. Set `ownerCanDamage` to `false` to get that back. Bullets of your own turrets never damage your turrets.
 - At 0 health it explodes: 8 damage in a 2 block radius, no block damage, no wreck.
 - **The ammo inside is lost**, and it drops nothing. The explosion also hits whoever sits on it.
 
-### Monsters that attack the turret (NeoForge, since 1.0.4, off by default)
+### Monsters that attack the turret (since 1.0.4, off by default)
 Normally monsters ignore the turret, because it is a vehicle and not a living being. Set `monstersAttackTurrets` to `true` to change that:
 - Monsters attack active and switched off turrets. Set `monstersAttackInactiveTurrets` to `false` if they should ignore turrets that are switched off.
 - Only monsters take part. Wolves, iron golems and other animals ignore the turret.
@@ -128,7 +129,7 @@ Normally monsters ignore the turret, because it is a vehicle and not a living be
 - A monster that finds no way to the turret gives up and tries again 15 to 30 seconds later.
 - Datapacks can exclude more monsters with the entity type tag `mini_auto_turret:ignores_turrets`.
 
-### Falling (NeoForge, since 1.0.4)
+### Falling (since 1.0.4)
 If the block under the turret disappears, it falls with SuperbWarfare's own vehicle gravity, faster and faster, up to 3 blocks per tick. The damage grows with the height (default config):
 
 | Fall height | Health left (from 60) |
@@ -144,10 +145,12 @@ If the block under the turret disappears, it falls with SuperbWarfare's own vehi
 - A turret that is already damaged can be destroyed by a lower fall.
 - Landing in water or another fluid causes no fall damage.
 - Riding down on an elevator, or on a ship it is fixed to, is not a fall.
-- In 1.0.3 and older, and on Forge, the turret sinks slowly (about 1.2 blocks per second) and takes no fall damage.
+- In 1.0.3 and older the turret sinks slowly (about 1.2 blocks per second) and takes no fall damage.
 
-## Sable, Create and Create Aeronautics (NeoForge, since 1.0.4)
-None of these mods is required. If **Sable** is installed, the turret works on moving physics ships and balloons:
+## Sable, Create and Create Aeronautics
+None of these mods is required. The turret runs next to **Create** on both loaders. It has no special support for Create contraptions (moving parts).
+
+**Ship support, NeoForge only (since 1.0.4):** Sable does not exist for Forge 1.20.1. If **Sable** is installed, the turret works on moving physics ships and balloons:
 - It fixes itself to the block it stands on: centered on that block, on its top surface.
 - It moves, turns and tilts with the ship as one piece, without lagging behind.
 - It keeps its aim at the target while the deck tilts.
@@ -163,21 +166,28 @@ None of these mods is required. If **Sable** is installed, the turret works on m
 | | NeoForge 1.21.1 | Forge 1.20.1 |
 |---|---|---|
 | Recipe result | SuperbWarfare Container | M60 deployer item |
-| Centers itself on the block | Yes | No |
-| Fast fall and fall damage | Since 1.0.4 | No |
-| Sable ship support | Since 1.0.4 | No |
-| Config file | Since 1.0.4 | No |
-| Owner can damage the turret | Since 1.0.4 | No |
-| Monsters can attack the turret | Since 1.0.4, off by default | No |
+| Sable ship support | Since 1.0.4 | No, Sable does not exist for 1.20.1 |
+| Config file | One file in `config/` | One file per world in `serverconfig/` |
+| Change the config in the game | Yes | No, edit the file |
+| Highest SuperbWarfare version | Below 0.8.10 | No limit set |
+| Centers itself on the block | Yes | Since 1.0.4 |
+| Fall damage, owner damage, energy, monsters that attack, faster drawing | Since 1.0.4 | Since 1.0.4 |
 | Model, stats, targeting | Same | Same |
 
 ## Configuration
-**NeoForge, since 1.0.4:** the file is `config/mini_auto_turret-server.toml`. It is created when you open a world or start the server for the first time. You can also change it in the game while a world is open: Mods, [SBW] Mini Auto Turret, Config.
+The config exists since 1.0.4. The file is named `mini_auto_turret-server.toml` and is created when you open a world or start the server for the first time.
+
+| | NeoForge 1.21.1 | Forge 1.20.1 |
+|---|---|---|
+| Singleplayer | `config/` | `saves/<your world>/serverconfig/` |
+| Server | `config/` | `world/serverconfig/` |
+| Change it in the game | Yes, while a world is open: Mods, [SBW] Mini Auto Turret, Config | No, Forge has no such screen. Edit the file with a text editor |
+| Other values for one world | Put a copy into the `serverconfig` folder of that world | Every world has its own file |
+| Values for all new worlds | Same file | Put a copy into `defaultconfigs/` |
 
 - It is a server config. On a server the server's values count for everyone.
-- Changes work right away, also for turrets that are already placed.
+- Changes work right away, also for turrets that are already placed. No restart is needed after saving the file.
 - Rules for all turrets are in the `general` section. The stats of each turret type have their own section, the M60 turret uses `m60_turret`.
-- To use other values in one world only, put a copy of the file into the `serverconfig` folder of that world.
 
 | Option | Default | Range | Effect |
 |---|---|---|---|
@@ -191,7 +201,7 @@ None of these mods is required. If **Sable** is installed, the turret works on m
 | `general.monstersAttackInactiveTurrets` | true | true / false | Monsters also attack turrets that are switched off. Only used with `monstersAttackTurrets` |
 | `general.monsterAggroRange` | 24 | 4 to 64 | Monsters within this distance (in blocks) notice a turret. Only used with `monstersAttackTurrets` |
 | `general.maxAttackingMonsters` | 24 | 1 to 200 | How many monsters can go for one turret at the same time, the closest ones first. Only used with `monstersAttackTurrets` |
-| `general.sableShipSupport` | true | true / false | Turrets fix themselves to moving Sable ships and balloons. Only used when Sable is installed. Turn it off if a new Sable version causes problems |
+| `general.sableShipSupport` | true | true / false | NeoForge only. Turrets fix themselves to moving Sable ships and balloons. Only used when Sable is installed. Turn it off if a new Sable version causes problems |
 | `m60_turret.maxHealth` | 60 | 1 to 10000 | Health of the turret. Turrets that are already placed keep their current health, up to the new limit |
 | `m60_turret.bulletDamage` | 6.5 | 0 to 1000 | Damage of one bullet |
 | `m60_turret.roundsPerMinute` | 600 | 1 to 1200 | Rate of fire. Automatic fire only shoots on whole game ticks, so the value is rounded down to the next possible speed: 1200, 600, 400, 300, 240, 200 and so on |
@@ -204,8 +214,6 @@ None of these mods is required. If **Sable** is installed, the turret works on m
 | `m60_turret.energyPerShot` | 100 | 0 to 1000000 | Energy (FE) used per automatic shot. Automatic mode stops below this. Only used with `needsEnergy` |
 
 The speed and delay of the self repair and other general vehicle rules come from SuperbWarfare's own server config.
-
-**Forge 1.20.1:** there is no config file yet. All values are fixed.
 
 ## Not supported
 - Fabric or Quilt, and Minecraft versions other than 1.21.1 (NeoForge) and 1.20.1 (Forge).
@@ -227,19 +235,27 @@ The speed and delay of the self repair and other general vehicle rules come from
 | Faster fall, fall damage and the 25 block limit | 1.0.4 test build, NeoForge, singleplayer |
 | Damage by the owner, monsters attacking the turret, changing the config in the game | 1.0.4 test build, NeoForge, singleplayer |
 | `needsEnergy`: automatic mode with and without energy, firing by hand without energy | 1.0.4 test build, NeoForge, singleplayer |
+| Version 1.0.4 on Forge: automatic fire and recoil at three angles, placing and pickup, manual fire, damage by the owner, falls of 10 and 26 blocks | Forge 47.4.29 with Create 6.0.8, singleplayer |
 
 | Tested automatically on a dedicated server, not by hand | Notes |
 |---|---|
-| Config defaults, changing values while the server runs, `needsAmmo`, `needsEnergy` with a Charging Station, `ownerCanDamage`, `fallDamage`, `monstersAttackInactiveTurrets` | 1.0.4 test build, with and without Sable |
+| Config defaults, changing values while the server runs, `needsAmmo`, `needsEnergy` with a Charging Station, `ownerCanDamage`, `fallDamage`, `monstersAttackInactiveTurrets` | 1.0.4 test build, NeoForge with and without Sable |
 | Attacks of 19 vanilla monster types on the turret | Zombie, Husk, Drowned, Skeleton, Stray, Wither Skeleton, Spider, Cave Spider, Creeper, Slime, Magma Cube, Enderman, Witch, Pillager, Vindicator, Ravager, Silverfish, Blaze, Zombified Piglin |
 | 240 zombies around 6 turrets, reachable and unreachable | No errors |
 | Starting on a clean dedicated server | 1.0.4, NeoForge 21.1.235, SuperbWarfare 0.8.9.1 |
+| Forge 1.20.1 dedicated server with Create 6.0.8: placing with the deployer, centering, switching on, automatic fire, `needsAmmo`, `needsEnergy`, `ownerCanDamage`, `fallDamage` and the monster options, changing them while the server runs, energy with a Charging Station, falling, attacks of the same 19 monster types, 240 zombies around 6 turrets | 1.0.4, Forge 47.4.10, SuperbWarfare 0.8.9.1-hotfix |
+| Forge 1.20.1 client with Create 6.0.8: sitting on the turret, energy bar, hidden speed text, other vehicles unchanged, 40 turrets on screen | 1.0.4, Forge 47.4.29 |
+| Recoil along the barrel while aiming 42 degrees down, level and 58 degrees up | 1.0.4, Forge 47.4.29, automatic test |
+| Limits of the up and down aim, and picking another target when the locked one moves out of them | 1.0.4, Forge 47.4.10, automatic test |
+| Forge 1.20.1 server and client with about 30 other mods, for example Create, Embeddium, ImmediatelyFast, Entity Culling, ModernFix, Canary, C2ME, FerriteCore, The Hordes and Serene Seasons | 1.0.4, no errors from the turret |
 | SuperbWarfare 0.8.9.2-hotfix, with and without Sable | 1.0.4 |
 | A dedicated server with about 75 other mods, for example Create, Create Aeronautics, Sable, Lithium, C2ME, ModernFix, The Hordes, Improved Mobs and Zombie Awareness | No errors, NeoForge 21.1.268 |
 | A client with about 100 mods, for example Sodium, ImmediatelyFast, Entity Culling, More Culling, Entity Model Features and LambDynamicLights | Starts, draws 40 turrets, no errors, NeoForge 21.1.268 |
 
 | Not tested yet | Notes |
 |---|---|
+| `monstersAttackTurrets` and `needsEnergy` on Forge, played by hand | Only the automatic tests above |
+| Turrets on Create contraptions (moving parts) | |
 | Monsters from other mods that attack the turret | |
 | Turrets on ships with several players or on a dedicated server | |
 | Aim and accuracy while the ship moves fast | |
@@ -248,7 +264,10 @@ The speed and delay of the self repair and other general vehicle rules come from
 
 ## Known limits
 - The recoil animation can look uneven when the frame rate is capped at about 40 FPS. Only the animation is affected.
-- The item always looks like a SuperbWarfare Container.
+- NeoForge 1.0.4 and older, Forge 1.0.3 and older: when the gun points steeply up or down, the recoil animation still moves it back level instead of along the barrel. Only the animation is affected. Fixed in Forge 1.0.4.
+- NeoForge 1.0.4 and older, Forge 1.0.3 and older: when the turret points steeply down, a part under the gun shows through the mount. Fixed in Forge 1.0.4.
+- Forge since 1.0.4: monsters more than 45 degrees below or 60 degrees above the turret are out of its aim. On a wall that is 4 blocks high, this is the area closer than about 4 blocks to the wall.
+- The Container always looks like a SuperbWarfare Container, not like the turret.
 - A turret at the edge of the simulation distance stops working when its chunk stops ticking.
 
 ## FAQ
