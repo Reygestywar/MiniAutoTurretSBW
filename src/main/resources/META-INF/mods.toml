@@ -1,19 +1,25 @@
 modLoader="javafml"
 loaderVersion="[47,)"
 license="GPL-3.0"
+issueTrackerURL="https://github.com/Reygestywar/MiniAutoTurretSBW/issues"
 
 [[mods]]
 modId="mini_auto_turret"
-version="1.0.3"
+version="${mod_version}"
 displayName="[SBW] Mini Auto Turret"
+authors="Reygestywar"
+credits="Built on top of SuperbWarfare by Mercurows, Atsuishio, Roki27, Light_Quanta and other contributors. The turret model and textures are adapted from SuperbWarfare's M60 and TOW assets."
+displayURL="https://modrinth.com/mod/sbw-mini-auto-turret"
 description='''
-Adds a craftable M60 sentry turret. Requires SuperbWarfare.
+A small M60 sentry turret for SuperbWarfare. Load it with rifle ammo, switch it on, and it shoots nearby monsters by itself.
+
+How to craft and use it, all features and settings:
+https://modrinth.com/mod/sbw-mini-auto-turret
 '''
 
 [[dependencies.mini_auto_turret]]
 modId="forge"
 mandatory=true
-type="required"
 versionRange="[47,)"
 ordering="NONE"
 side="BOTH"
@@ -21,7 +27,6 @@ side="BOTH"
 [[dependencies.mini_auto_turret]]
 modId="minecraft"
 mandatory=true
-type="required"
 versionRange="[1.20.1,1.21)"
 ordering="NONE"
 side="BOTH"
@@ -29,8 +34,20 @@ side="BOTH"
 [[dependencies.mini_auto_turret]]
 modId="superbwarfare"
 mandatory=true
-type="required"
-reason="Mini Auto Turret is an addon that requires SuperbWarfare's vehicle and turret system."
 versionRange="[0.8.9.1,)"
 ordering="AFTER"
+side="BOTH"
+
+[[dependencies.mini_auto_turret]]
+modId="kotlinforforge"
+mandatory=true
+versionRange="[4.11.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.mini_auto_turret]]
+modId="geckolib"
+mandatory=true
+versionRange="[4.4.6,)"
+ordering="NONE"
 side="BOTH"

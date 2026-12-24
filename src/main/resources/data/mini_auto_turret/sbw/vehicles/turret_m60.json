@@ -1,9 +1,10 @@
 {
   "MaxHealth": 60,
+  "MaxEnergy": 100000,
   "KeepChunkLoaded": false,
   "TurretPos": [0, 0.344, -0.064],
   "TurretTurnSpeed": [25, 25],
-  "TurretPitchRange": [-60, 80],
+  "TurretPitchRange": [-45, 60],
   "BarrelPos": [0, 0.234, 0],
   "Seats": {
     "HidePassenger": false,

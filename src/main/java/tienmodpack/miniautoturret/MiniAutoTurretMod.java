@@ -1,7 +1,6 @@
 package tienmodpack.miniautoturret;
 
 import com.atsuishio.superbwarfare.item.container.ContainerBlockItem;
-import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
@@ -15,7 +14,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import org.slf4j.Logger;
+import tienmodpack.miniautoturret.config.MiniAutoTurretConfig;
 import tienmodpack.miniautoturret.entity.TurretM60Entity;
 import tienmodpack.miniautoturret.item.TurretM60DeployerItem;
 
@@ -23,7 +22,6 @@ import tienmodpack.miniautoturret.item.TurretM60DeployerItem;
 public class MiniAutoTurretMod {
 
     public static final String MODID = "mini_auto_turret";
-    public static final Logger LOGGER = LogUtils.getLogger();
 
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
@@ -50,13 +48,11 @@ public class MiniAutoTurretMod {
     public static final RegistryObject<CreativeModeTab> MAIN_TAB =
             CREATIVE_TABS.register("main",
                     () -> CreativeModeTab.builder()
-                            .title(Component.literal("Mini Auto Turret"))
+                            .title(Component.translatable("itemGroup.mini_auto_turret.main"))
                             .withTabsBefore(CreativeModeTabs.COMBAT)
                             .icon(() -> ContainerBlockItem.createInstance(TURRET_M60.get()))
                             .displayItems((parameters, output) -> {
-
                                 output.accept(ContainerBlockItem.createInstance(TURRET_M60.get()));
-
                             })
                             .build());
 
@@ -66,8 +62,6 @@ public class MiniAutoTurretMod {
         ITEMS.register(modBus);
         ENTITY_TYPES.register(modBus);
         CREATIVE_TABS.register(modBus);
-
-        LOGGER.info("Mini Auto Turret Loaded.");
+        MiniAutoTurretConfig.register(modBus);
     }
-
 }

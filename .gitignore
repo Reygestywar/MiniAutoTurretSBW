@@ -46,6 +46,5 @@ repo/
 libs/*.jar
 libs/*
 
-### Local notes and experiments ###
-CLAUDE.md
+### Local files ###
 output/
