@@ -5,12 +5,7 @@ import net.minecraft.world.phys.Vec3
 import org.joml.Vector3d
 import org.joml.Vector3f
 
-/**
- * Client side of the Sable ship anchor. Only loaded when Sable and Sable Companion
- * are present and only called on the client thread.
- *
- * The anchor is a position in sub-level plot coordinates, synced from the server.
- */
+/** Only touch this class when Sable is installed. Anchors are in plot coordinates. */
 object SableAnchorClientCompat {
 
     fun logicalWorldPosition(anchor: Vec3): Vec3? {

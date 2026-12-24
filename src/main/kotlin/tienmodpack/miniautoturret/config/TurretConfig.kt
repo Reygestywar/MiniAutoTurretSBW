@@ -2,7 +2,6 @@ package tienmodpack.miniautoturret.config
 
 import net.neoforged.neoforge.common.ModConfigSpec
 
-/** Default stats of one turret type. */
 class TurretDefaults(
     val maxHealth: Double,
     val bulletDamage: Double,
@@ -16,7 +15,6 @@ class TurretDefaults(
     val energyPerShot: Int
 )
 
-/** The stats of one turret type. Every turret gets its own section and its own defaults. */
 class TurretConfig(builder: ModConfigSpec.Builder, section: String, title: String, defaults: TurretDefaults) {
 
     private val maxHealthValue: ModConfigSpec.DoubleValue
@@ -88,6 +86,6 @@ class TurretConfig(builder: ModConfigSpec.Builder, section: String, title: Strin
     val energyCapacity get() = energyCapacityValue.current()
     val energyPerSecond get() = energyPerSecondValue.current()
 
-    /** Never above the capacity, a turret like that could not work at all. */
+    // above the capacity it could never shoot
     val energyPerShot get() = energyPerShotValue.current().coerceAtMost(energyCapacity)
 }

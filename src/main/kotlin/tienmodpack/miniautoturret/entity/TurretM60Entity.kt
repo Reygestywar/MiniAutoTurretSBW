@@ -63,7 +63,7 @@ class TurretM60Entity(
     private val config: TurretConfig get() = MiniAutoTurretConfig.M60
     private val general: GeneralConfig get() = MiniAutoTurretConfig.GENERAL
 
-    /** SuperbWarfare gives every vehicle its own copy of the stats, so they can be changed here. */
+    // every vehicle has its own copy of the stats, safe to change
     override fun computed(): DefaultVehicleData {
         val stats = super.computed()
         if (stats !== configuredStats) {
@@ -93,25 +93,21 @@ class TurretM60Entity(
         if (configRevision == MiniAutoTurretConfig.revision) return
         configRevision = MiniAutoTurretConfig.revision
         data().update()
-        // Setting the map again makes SuperbWarfare read the weapon stats again.
+        // makes SBW read the weapon stats again
         gunDataMap = gunDataMap
         if (level().isClientSide) return
         if (health > getMaxHealth()) health = getMaxHealth()
         if (energy > maxEnergy) (getEnergyStorage() as? SyncedEntityEnergyStorage)?.setEnergy(maxEnergy)
     }
 
-    /** Shots that cost nothing mean endless ammo, SuperbWarfare shows that as an infinity sign. */
+    // SBW shows this as infinite ammo
     override fun getAmmo(data: GunData): Int =
         if (data.get(GunProp.AMMO_COST_PER_SHOOT) <= 0) Int.MAX_VALUE else super.getAmmo(data)
 
-    /**
-     * The battery only exists while the config asks for it. SuperbWarfare builds it in its
-     * constructor, so it is always reported there and can be switched on later.
-     */
+    // SBW only creates the battery in its constructor
     override fun hasEnergyStorage(): Boolean = !isInitialized || general.needsEnergy
 
-    // SuperbWarfare logs a warning on every energy lookup of a vehicle without a battery, and its
-    // automatic aiming does that all the time.
+    // without a battery SBW logs a warning on every lookup
     override var energy: Int
         get() = if (hasEnergyStorage()) super.energy else Int.MAX_VALUE
         set(value) {
@@ -126,7 +122,7 @@ class TurretM60Entity(
         if (hasEnergyStorage()) super.consumeEnergy(amount)
     }
 
-    /** Only automatic mode uses energy. While somebody sits on the turret it is aimed and fired by hand. */
+    // firing by hand is free
     private fun usesEnergy(): Boolean = general.needsEnergy && firstPassenger == null
 
     private fun hasPower(): Boolean = !general.needsEnergy || energy >= config.energyPerShot.coerceAtLeast(1)
@@ -157,10 +153,7 @@ class TurretM60Entity(
         general.monstersAttackTurrets && (active || general.monstersAttackInactiveTurrets) &&
             !isRemoved && !isWreck && health > 0.0f
 
-    /**
-     * SuperbWarfare ignores all damage from the owner of a vehicle, and switching the turret on
-     * makes the player its owner. The owner is hidden while such a hit is handled.
-     */
+    // SBW ignores damage from the owner, so hide the owner during the hit
     override fun hurt(source: DamageSource, amount: Float): Boolean {
         if (level().isClientSide || !isAllowedOwnerAttack(source)) return super.hurt(source, amount)
         ownerIsAttacking = true
@@ -173,7 +166,7 @@ class TurretM60Entity(
 
     override fun getOwner(): LivingEntity? = if (ownerIsAttacking) null else super.getOwner()
 
-    /** Bullets of turrets belong to the turret owner too, but must not destroy the owner's other turrets. */
+    // turret bullets count as the owner's too, but must not hurt other turrets
     private fun isAllowedOwnerAttack(source: DamageSource): Boolean {
         val attacker = source.entity ?: return false
         if (attacker.uuid != ownerUUID || !general.ownerCanDamage) return false
@@ -220,7 +213,7 @@ class TurretM60Entity(
     override fun tick() {
         reloadStatsAfterConfigChange()
 
-        // Elevators and other vehicles mark the turret as grounded between ticks.
+        // elevators set onGround between ticks
         val wasGrounded = onGround()
         val startY = this.y
 
@@ -247,7 +240,7 @@ class TurretM60Entity(
             TurretAggro.tick(this)
         }
 
-        // Ship blocks are off the world grid; the ship anchor already centered the turret there.
+        // the ship anchor already centered it
         if (sableAnchorState != null) hasSnappedToCenter = true
 
         if (!level().isClientSide && !hasSnappedToCenter && this.tickCount < 5) {
@@ -260,11 +253,7 @@ class TurretM60Entity(
         }
     }
 
-    /**
-     * Speeds the fall up by SuperbWarfare's own vehicle gravity. Delta movement is reset
-     * every tick to keep the turret still, so SuperbWarfare alone only sinks it at a
-     * constant slow speed. Moving here also avoids its impact damage and bouncing.
-     */
+    // delta movement is reset every tick, so SBW's own gravity never builds up
     private fun tickFall(startY: Double, wasGrounded: Boolean) {
         if (wasGrounded || onGround() || isPassenger || isInFluid() || isAnchoredToShip()) {
             fallSpeed = 0.0
@@ -280,7 +269,7 @@ class TurretM60Entity(
         if (remaining > 0.0) move(MoverType.SELF, Vec3(0.0, -remaining, 0.0))
     }
 
-    /** After a reload the turret can tick before its ship is back, so it must not drop away. */
+    // after a reload the turret can tick before its ship is back
     private fun waitForShip(startY: Double) {
         shipWaitTicks--
         shipWaitDrop += (startY - this.y).coerceAtLeast(0.0)
@@ -295,7 +284,7 @@ class TurretM60Entity(
             fallenDistance = 0.0
             return
         }
-        // A turret already riding a ship moves down with it, which is not a fall.
+        // going down with a ship is not a fall
         val riding = anchored && fallenDistance == 0.0
         val drop = if (riding) 0.0 else (startY - this.y).coerceAtLeast(0.0)
         val landed = anchored || onGround()
@@ -307,10 +296,6 @@ class TurretM60Entity(
         }
     }
 
-    /**
-     * Damage grows evenly from the safe height to the lethal one, where it takes the full
-     * health. SuperbWarfare then runs its normal destruction on the next tick.
-     */
     private fun applyFallDamage(distance: Double) {
         val safe = config.safeFallHeight
         if (!general.fallDamage || distance <= safe) return
@@ -356,7 +341,6 @@ class TurretM60Entity(
         }
     }
 
-    /** Client only: where the renderer should draw this turret, or null to draw it normally. */
     fun sableRenderView(partialTick: Float): AnchorRenderView? {
         if (!SABLE_PRESENT || sableCompatFailed) return null
         val anchor = syncedSableAnchor() ?: return null
@@ -412,10 +396,7 @@ class TurretM60Entity(
         private val FIRE_ANIMATION = RawAnimation.begin().thenPlay("animation.turret_m60.fire")
         private val IDLE_ANIMATION = RawAnimation.begin().thenLoop("animation.turret_m60.idle")
         private const val ANCHOR_EPSILON = 1.0E-4
-
-        /** Blocks per tick. */
-        private const val MAX_FALL_SPEED = 3.0
-
+        private const val MAX_FALL_SPEED = 3.0 // blocks per tick
         private const val FALL_DAMAGE_EPSILON = 0.01
 
         private const val ON_SHIP_TAG = "OnSableShip"

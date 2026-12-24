@@ -16,10 +16,7 @@ import tienmodpack.miniautoturret.config.MiniAutoTurretConfig
 import tienmodpack.miniautoturret.entity.TurretM60Entity
 import java.util.EnumSet
 
-/**
- * Lets a monster attack a turret. Vanilla attack goals only accept living entities, and
- * SuperbWarfare vehicles are not living entities.
- */
+/** Vanilla attack goals need a LivingEntity, SBW vehicles are none. */
 class AttackTurretGoal(private val monster: Mob) : Goal() {
 
     var turret: TurretM60Entity? = null
@@ -33,7 +30,7 @@ class AttackTurretGoal(private val monster: Mob) : Goal() {
     private var foundPath = false
 
     init {
-        // Slimes keep their own jumping goal, which carries them in the direction set here.
+        // slimes move with their own jump goal
         setFlags(if (monster is Slime) EnumSet.of(Flag.LOOK) else EnumSet.of(Flag.MOVE, Flag.LOOK))
     }
 
@@ -58,7 +55,7 @@ class AttackTurretGoal(private val monster: Mob) : Goal() {
 
     override fun start() {
         running = true
-        // A whole group starts together, so the first path searches are spread out.
+        // a whole group starts at once, spread out the path searches
         nextPathAt = now() + monster.random.nextInt(PATH_INTERVAL)
         monster.isAggressive = true
     }
@@ -88,7 +85,7 @@ class AttackTurretGoal(private val monster: Mob) : Goal() {
             monster is Creeper -> attackAsCreeper(monster, turret)
             isHoldingRangedWeapon() && canShoot(turret) -> attackWithArrow(turret)
             isInReach(turret, MELEE_REACH) && monster.sensing.hasLineOfSight(turret) -> {
-                // Standing still here keeps the monster outside of the turret's blind spot.
+                // any closer and it is in the turret's blind spot
                 monster.navigation.stop()
                 if (attackReady(MELEE_INTERVAL)) {
                     monster.swing(InteractionHand.MAIN_HAND)
@@ -135,15 +132,14 @@ class AttackTurretGoal(private val monster: Mob) : Goal() {
         val dx = turret.x - monster.x
         val dy = turret.getY(0.5) - arrow.y
         val dz = turret.z - monster.z
-        // Vanilla aims higher because its targets are taller, those arrows fly over the turret.
+        // vanilla's arc flies over the turret
         arrow.shoot(dx, dy + (dx * dx + dz * dz) * ARROW_DROP, dz, 1.6f, 4.0f)
         monster.playSound(SoundEvents.SKELETON_SHOOT, 1.0f, 1.0f / (monster.random.nextFloat() * 0.4f + 0.8f))
         monster.level().addFreshEntity(arrow)
     }
 
-    /** Path searches are the expensive part, so they are spread out and given up when they keep failing. */
     private fun moveTo(turret: TurretM60Entity) {
-        // Paths of large monsters can end just out of reach, so the last step is taken without one.
+        // paths of large monsters can end just out of reach
         if (foundPath && monster.navigation.isDone && isInReach(turret, LAST_STEP_REACH) &&
             monster.sensing.hasLineOfSight(turret)
         ) {
@@ -163,7 +159,7 @@ class AttackTurretGoal(private val monster: Mob) : Goal() {
             this.turret = null
             return
         }
-        // The longest searches are the ones that fail, so they are repeated less and less often.
+        // failed searches are the slowest, so back off
         nextPathAt = now + (PATH_INTERVAL + monster.random.nextInt(PATH_INTERVAL)) * (failedPaths + 1)
         if (path != null) monster.navigation.moveTo(path, 1.0)
     }
@@ -192,7 +188,7 @@ class AttackTurretGoal(private val monster: Mob) : Goal() {
     private fun isCloserThanTarget(turret: TurretM60Entity): Boolean {
         val target = monster.target ?: return true
         if (!target.isAlive) return true
-        // Without this margin a monster between both would keep changing its mind.
+        // margin so it doesn't flip between both targets
         val margin = if (running) 1.0 else 0.8
         return monster.distanceToSqr(turret) < monster.distanceToSqr(target) * margin
     }

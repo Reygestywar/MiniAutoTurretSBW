@@ -7,13 +7,7 @@ import software.bernie.geckolib.cache.`object`.GeoBone
 import software.bernie.geckolib.cache.`object`.GeoCube
 import software.bernie.geckolib.util.RenderUtil
 
-/**
- * The cubes of one bone as a flat list of corners, with the rotation of every cube already applied.
- *
- * GeckoLib works that out again for every cube in every frame and creates several objects per
- * corner. This model has more than 500 cubes, so that caused garbage and uneven frame times.
- * The cubes never move inside their bone, only the bone itself is animated.
- */
+/** Bakes the cube rotations once, GeckoLib redoes them for every cube every frame. */
 class BakedBoneMesh(bone: GeoBone) {
 
     private val quads = ArrayList<Quad>()
@@ -66,13 +60,13 @@ class BakedBoneMesh(bone: GeoBone) {
         }
     }
 
-    /** [flatCube] is only set for cubes without thickness, GeckoLib corrects the lighting of those. */
+    // flatCube is only set for flat cubes, they need GeckoLib's normal fix
     private class Quad(val corners: FloatArray, val normal: Vector3f, val flatCube: GeoCube?)
 
     private companion object {
         private const val FLOATS_PER_CORNER = 5
 
-        /** Cubes without thickness have side faces that are only a line and never show. */
+        // side faces of flat cubes
         private fun hasNoArea(corners: FloatArray): Boolean {
             if (corners.size != 4 * FLOATS_PER_CORNER) return false
             fun corner(index: Int) = index.times(FLOATS_PER_CORNER).let { Vector3f(corners[it], corners[it + 1], corners[it + 2]) }

@@ -16,52 +16,32 @@ import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.floor
 
-/**
- * Keeps a turret seated on one block of the Sable sub-level (ship, balloon) it stands on.
- *
- * Ship blocks live on their own grid in plot coordinates, so centering and seating are
- * done there. When the ship is turned back into world blocks, Sable leaves the turret
- * where it was while the blocks move onto the world grid, so the turret is moved onto
- * the block it stood on.
- *
- * Only ever loaded when Sable and Sable Companion are present: callers must check
- * that first. Public signatures use plain Minecraft and Kotlin types so nothing
- * outside this class needs Sable on the classpath.
- */
+/** Keeps a turret seated on its ship block. Only touch this class when Sable is installed. */
 object SableAnchorCompat {
 
     private const val MAX_SNAP_DISTANCE_SQR = 64.0
     private const val SEARCH_MARGIN = 1.5
 
-    /** How far below or above the feet a surface may be when a turret is seated on it. */
     private const val SEAT_BELOW = 1.25
     private const val SEAT_ABOVE = 1.0
     private const val RESTING_TOLERANCE = 0.3
 
-    /** Half a block plus half the turret width: beyond this a column no longer carries it. */
+    // half a block + half the turret width
     private const val COLUMN_REACH = 0.9
     private const val SURFACE_EPSILON = 1.0E-4
 
-    /** A block that carries a turret and the centered position on top of it. */
     private class Seat(val support: BlockPos, val position: Vec3)
 
-    /**
-     * [support] and [supportBlock] are null when Sable tracks the turret but no carrying
-     * block was found. [landing] is where the support block would end up in the world if
-     * the ship were turned back into world blocks now.
-     */
     private class State(
         val subLevel: SubLevelAccess,
         val localAnchor: Vec3,
         val support: BlockPos?,
         val supportBlock: Block?,
+        // where the support block ends up if the ship turns back into world blocks
         val landing: BlockPos?
     )
 
-    /**
-     * Runs once per server tick after the entity moved. Returns the new state to
-     * store on the entity, or null when the turret is not riding a sub-level.
-     */
+    // Any? keeps Sable types out of the entity class
     fun tick(entity: Entity, previousState: Any?): Any? {
         val previous = previousState as? State
         if (previous != null) {
@@ -72,10 +52,8 @@ object SableAnchorCompat {
         return acquire(entity)
     }
 
-    /** The anchor in sub-level plot coordinates, or null when not riding a sub-level. */
     fun anchorOf(state: Any?): Vec3? = (state as? State)?.localAnchor
 
-    /** Moves the turret along with its ship, or returns null when it lost its block. */
     private fun hold(entity: Entity, state: State): State? {
         val level = entity.level()
         val current = SableCompanion.INSTANCE.getContaining(level, state.localAnchor) ?: return null
@@ -96,7 +74,6 @@ object SableAnchorCompat {
         return State(current, state.localAnchor, state.support, state.supportBlock, landing)
     }
 
-    /** Looks for a ship block to stand on and seats the turret on its center. */
     private fun acquire(entity: Entity): State? {
         val level = entity.level()
         val tracking = SableCompanion.INSTANCE.getTrackingSubLevel(entity)
@@ -106,7 +83,7 @@ object SableAnchorCompat {
             return State(tracking, anchor, null, null, null)
         }
 
-        // Resting on normal ground: no need to search for ships every tick.
+        // on normal ground, skip the ship search
         if (findSeat(level, entity.position(), RESTING_TOLERANCE, RESTING_TOLERANCE) != null) return null
 
         val searchBox = BoundingBox3d(entity.boundingBox.inflate(SEARCH_MARGIN))
@@ -120,7 +97,7 @@ object SableAnchorCompat {
         val level = entity.level()
         val pose = subLevel.logicalPose()
         val localPosition = pose.transformPositionInverse(entity.position())
-        // Outside the plot these coordinates would point at unrelated world blocks.
+        // outside the plot these are unrelated world blocks
         if (SableCompanion.INSTANCE.getContaining(level, localPosition)?.uniqueId != subLevel.uniqueId) return null
 
         val seat = findSeat(level, localPosition, SEAT_BELOW, SEAT_ABOVE) ?: return null
@@ -129,7 +106,7 @@ object SableAnchorCompat {
         return State(subLevel, seat.position, seat.support, block, landingOf(pose, seat.support))
     }
 
-    /** After the ship became world blocks: seats the turret on the block it stood on. */
+    // Sable leaves the turret behind when a ship turns back into world blocks
     private fun landInWorld(entity: Entity, state: State): Boolean {
         val landing = state.landing ?: return false
         val block = state.supportBlock ?: return false
@@ -145,10 +122,7 @@ object SableAnchorCompat {
         return true
     }
 
-    /**
-     * Same rounding the ship uses when it is turned back into world blocks: nearest
-     * quarter turn around the vertical axis, and a reference block moved onto the grid.
-     */
+    // same rounding Sable uses
     private fun landingOf(pose: Pose3dc, support: BlockPos): BlockPos {
         val reference = centerOfBlock(Vector3d(pose.rotationPoint()))
         val goal = centerOfBlock(pose.transformPosition(Vector3d(reference)))
@@ -161,7 +135,6 @@ object SableAnchorCompat {
 
     private fun centerOfBlock(position: Vector3d): Vector3d = position.floor().add(0.5, 0.5, 0.5)
 
-    /** Finds the best block to stand on near [position], trying the turret's own column first. */
     private fun findSeat(level: Level, position: Vec3, below: Double, above: Double): Seat? {
         val ownX = Mth.floor(position.x)
         val ownZ = Mth.floor(position.z)
@@ -188,7 +161,6 @@ object SableAnchorCompat {
         return null
     }
 
-    /** Height of the top of a block, or null when nothing can stand on it. */
     private fun surfaceOf(level: Level, pos: BlockPos): Double? {
         val shape = level.getBlockState(pos).getCollisionShape(level, pos)
         if (shape.isEmpty) return null

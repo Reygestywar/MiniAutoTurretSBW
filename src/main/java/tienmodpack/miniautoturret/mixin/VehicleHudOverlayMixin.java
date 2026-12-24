@@ -9,11 +9,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import tienmodpack.miniautoturret.entity.TurretM60Entity;
 
-/** Hides the speed text for our turrets, which cannot drive. SuperbWarfare has no option for it. */
+/** Turrets can't drive, so hide the speed text. */
 @Mixin(value = VehicleHudOverlay.class, remap = false)
 public abstract class VehicleHudOverlayMixin {
 
-    // The full descriptor and require = 0 make a changed SuperbWarfare method show the text again instead of crashing.
+    // require = 0: if SBW changes this method the text comes back instead of a crash
     @Inject(
             method = "renderSpeedInfo(Lnet/minecraft/client/gui/GuiGraphics;Lcom/atsuishio/superbwarfare/entity/vehicle/base/VehicleEntity;IIFI)V",
             at = @At("HEAD"),

@@ -6,14 +6,13 @@ import net.neoforged.fml.config.ModConfig
 import net.neoforged.fml.event.config.ModConfigEvent
 import net.neoforged.neoforge.common.ModConfigSpec
 
-/** Server config: the server decides, and its values are sent to every player. */
 object MiniAutoTurretConfig {
 
     val GENERAL: GeneralConfig
     val M60: TurretConfig
     private val spec: ModConfigSpec
 
-    /** Goes up on every config change, so turrets know when to read their stats again. */
+    // turrets reload their stats when this changes
     @Volatile
     var revision = 0
         private set
@@ -56,6 +55,6 @@ object MiniAutoTurretConfig {
     internal fun isLoaded(): Boolean = spec.isLoaded
 }
 
-/** A server config has no values outside of a world, so the default is used there. */
+// server configs aren't loaded outside of a world
 internal fun <T : Any> ModConfigSpec.ConfigValue<T>.current(): T =
     if (MiniAutoTurretConfig.isLoaded()) get() else default

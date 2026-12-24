@@ -2,7 +2,6 @@ package tienmodpack.miniautoturret.config
 
 import net.neoforged.neoforge.common.ModConfigSpec
 
-/** Rules that are the same for every turret type. */
 class GeneralConfig(builder: ModConfigSpec.Builder) {
 
     private val needsAmmoValue: ModConfigSpec.BooleanValue

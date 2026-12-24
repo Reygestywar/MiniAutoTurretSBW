@@ -137,7 +137,7 @@ class TurretM60Renderer(context: EntityRendererProvider.Context) :
         colour: Int
     ) {
         if (bone.isHidden || bone.cubes.isEmpty() || bone.scaleX == 0f) return
-        // Reloading resources makes new bones, the old ones must not pile up here.
+        // resource reloads create new bones
         if (boneMeshes.size > MAX_CACHED_BONES) boneMeshes.clear()
         boneMeshes.getOrPut(bone) { BakedBoneMesh(bone) }
             .render(poseStack.last(), buffer, packedLight, packedOverlay, colour)

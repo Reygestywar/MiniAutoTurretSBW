@@ -15,16 +15,12 @@ import tienmodpack.miniautoturret.MiniAutoTurretMod
 import tienmodpack.miniautoturret.config.MiniAutoTurretConfig
 import tienmodpack.miniautoturret.entity.TurretM60Entity
 
-/**
- * Sends monsters to a turret. The turret looks for monsters once per second and hands itself
- * to them, so monsters never search for turrets and nothing runs while the option is off.
- */
+/** Turrets look for monsters, not the other way around, so this is free while the option is off. */
 object TurretAggro {
 
     private const val SCAN_INTERVAL = 20
     private const val GOAL_PRIORITY = 0
 
-    /** Entity types that never attack turrets. Can be extended with a datapack. */
     private val IGNORES_TURRETS: TagKey<EntityType<*>> = TagKey.create(
         Registries.ENTITY_TYPE,
         ResourceLocation.fromNamespaceAndPath(MiniAutoTurretMod.MODID, "ignores_turrets")
@@ -67,7 +63,7 @@ object TurretAggro {
         if (monster.type.`is`(IGNORES_TURRETS)) return false
         if (monster is OwnableEntity && monster.ownerUUID != null && monster.ownerUUID == turret.ownerUUID) return false
         if (monster is Slime) return !monster.isTiny || monster is MagmaCube
-        // Flying, swimming and brain driven monsters (for example piglins) move in their own way.
+        // flying, swimming and brain mobs (piglins) move in their own way
         return monster is PathfinderMob &&
             monster.navigation is GroundPathNavigation &&
             monster.brain.activeNonCoreActivity.isEmpty
