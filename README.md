@@ -248,7 +248,8 @@ The speed and delay of the self repair and other general vehicle rules come from
 | Recoil along the barrel while aiming 42 degrees down, level and 58 degrees up | 1.0.4, Forge 47.4.29, automatic test |
 | Limits of the up and down aim, and picking another target when the locked one moves out of them | 1.0.4, Forge 47.4.10, automatic test |
 | Forge 1.20.1 server and client with about 30 other mods, for example Create, Embeddium, ImmediatelyFast, Entity Culling, ModernFix, Canary, C2ME, FerriteCore, The Hordes and Serene Seasons | 1.0.4, no errors from the turret |
-| SuperbWarfare 0.8.9.2-hotfix, with and without Sable | 1.0.4 |
+| Forge with SuperbWarfare 0.8.9.2: the same server tests, sitting on the turret, energy bar, recoil, 40 turrets on screen | 1.0.4, Forge 47.4.10 and 47.4.29 |
+| NeoForge with SuperbWarfare 0.8.9.2-hotfix, with and without Sable | 1.0.4 |
 | A dedicated server with about 75 other mods, for example Create, Create Aeronautics, Sable, Lithium, C2ME, ModernFix, The Hordes, Improved Mobs and Zombie Awareness | No errors, NeoForge 21.1.268 |
 | A client with about 100 mods, for example Sodium, ImmediatelyFast, Entity Culling, More Culling, Entity Model Features and LambDynamicLights | Starts, draws 40 turrets, no errors, NeoForge 21.1.268 |
 
